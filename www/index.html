@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ODRİC | Shorts & Reels İçerik Takvimi</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Plus Jakarta Sans & Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#06070a',
+            surface: '#0d1017',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #06070a;
+      background-image:
+        radial-gradient(at 10% 0%, rgba(225, 48, 108, 0.10) 0px, transparent 42%),
+        radial-gradient(at 90% 10%, rgba(99, 102, 241, 0.12) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.08) 0px, transparent 48%);
+      background-attachment: fixed;
+    }
+
+    /* Glassmorphism paneller */
+    .glass {
+      background: rgba(13, 16, 23, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-card {
+      background: rgba(18, 22, 32, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Sürükle - Bırak Vurguları */
+    .dragging {
+      opacity: 0.4;
+      transform: scale(0.96);
+    }
+
+    .drop-active {
+      background: rgba(99, 102, 241, 0.14) !important;
+      box-shadow: inset 0 0 0 2px rgba(99, 102, 241, 0.85);
+    }
+
+    .idea-drop-active {
+      background: rgba(6, 182, 212, 0.12) !important;
+      border-color: rgba(6, 182, 212, 0.7) !important;
+    }
+
+    /* İnce Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    input[type="time"]::-webkit-calendar-picker-indicator,
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
+    }
+
+    /* Platform vurgulu kart kenarları */
+    .platform-youtube {
+      border-left: 3px solid #ff0033;
+      background: linear-gradient(135deg, rgba(255, 0, 51, 0.10), rgba(18, 22, 32, 0.90) 65%);
+    }
+    .platform-instagram {
+      border-left: 3px solid #e1306c;
+      background: linear-gradient(135deg, rgba(225, 48, 108, 0.12), rgba(131, 58, 180, 0.10) 45%, rgba(18, 22, 32, 0.90) 80%);
+    }
+    .platform-both {
+      border-left: 3px solid #06b6d4;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.12), rgba(99, 102, 241, 0.11) 50%, rgba(18, 22, 32, 0.90) 85%);
+    }
+  </style>
+</head>
+<body class="text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-500/30 selection:text-indigo-100">
+
+  <!-- Üst Menü / Header -->
+  <header class="glass sticky top-0 z-30 border-b border-white/10">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-3 flex flex-col gap-3">
+      <!-- 1. Satır: Marka, Ay Gezinme, Görünüm, Araçlar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Marka -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff0033] via-[#e1306c] to-[#6366f1] p-[1px] shadow-lg shadow-pink-500/20 shrink-0">
+            <div class="w-full h-full rounded-[11px] bg-obsidian/90 flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5.5v13l11-6.5L8 5.5z" />
+              </svg>
+            </div>
+          </div>
+          <div class="leading-tight">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+              ODRİC <span class="text-white/25 font-light mx-1">|</span>
+              <span class="bg-gradient-to-r from-rose-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">Shorts &amp; Reels Takvimi</span>
+            </h1>
+            <p class="text-[11px] text-slate-400">Yerel Stüdyo Planlayıcı • Otomatik Kayıt Aktif</p>
+          </div>
+        </div>
+
+        <!-- Ay/Hafta Navigasyonu -->
+        <div class="flex items-center gap-1.5 bg-black/30 p-1 rounded-xl border border-white/10">
+          <button id="btnPrev" type="button" title="Önceki" class="p-2 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <span id="periodLabel" class="text-xs sm:text-sm font-bold text-white min-w-[155px] text-center px-1"></span>
+          <button id="btnNext" type="button" title="Sonraki" class="p-2 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+          <button id="btnToday" type="button" class="ml-0.5 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-semibold text-slate-200 transition cursor-pointer">
+            Bugün
+          </button>
+        </div>
+
+        <!-- Sağ Aksiyonlar -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Görünüm Değiştirici -->
+          <div class="inline-flex bg-black/30 p-1 rounded-xl border border-white/10">
+            <button id="viewMonthBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-indigo-600 text-white shadow">
+              Aylık Takvim
+            </button>
+            <button id="viewWeekBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-400 hover:text-white">
+              Haftalık Görünüm
+            </button>
+          </div>
+
+          <!-- Fikir Havuzu Aç/Kapa -->
+          <button id="btnToggleIdeas" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-semibold transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            Fikir Havuzu
+            <span id="ideaBadgeCount" class="px-1.5 py-0.5 rounded-md bg-cyan-500/25 text-[10px] font-bold">0</span>
+          </button>
+
+          <!-- Dışa/İçe Aktar -->
+          <div class="inline-flex items-center gap-1">
+            <button id="btnExportJson" type="button" title="JSON Yedek İndir" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-emerald-400 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+            </button>
+            <label for="fileImportJson" title="JSON Yedek Yükle" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sky-400 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5m0 0L7 8m5-5v12" />
+              </svg>
+              <input id="fileImportJson" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="btnExportCsv" type="button" title="CSV Olarak İndir" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-amber-300 transition cursor-pointer">
+              CSV
+            </button>
+          </div>
+
+          <!-- Yeni Plan -->
+          <button id="btnQuickAdd" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 text-white text-xs font-bold shadow-lg shadow-indigo-500/25 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            Yeni Plan
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Satır: Platform Filtreleri, Durum Filtresi, Arama -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-white/5">
+        <div class="flex flex-wrap items-center gap-1.5" id="platformFilters">
+          <button data-platform="all" type="button" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer bg-white text-obsidian border-white">
+            Tümü
+          </button>
+          <button data-platform="youtube" type="button" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer bg-white/5 text-slate-300 border-white/10 hover:border-[#ff0033]/60 hover:text-rose-300">
+            <span class="inline-block w-2 h-2 rounded-full bg-[#ff0033] mr-1.5"></span>YouTube Shorts
+          </button>
+          <button data-platform="instagram" type="button" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer bg-white/5 text-slate-300 border-white/10 hover:border-[#e1306c]/60 hover:text-pink-300">
+            <span class="inline-block w-2 h-2 rounded-full bg-gradient-to-r from-[#e1306c] to-[#833ab4] mr-1.5"></span>Instagram Reels
+          </button>
+          <button data-platform="both" type="button" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer bg-white/5 text-slate-300 border-white/10 hover:border-cyan-400/60 hover:text-cyan-300">
+            <span class="inline-block w-2 h-2 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400 mr-1.5"></span>İkisi Birden
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-1 sm:flex-none justify-end">
+          <select id="statusFilter" class="px-3 py-1.5 rounded-xl bg-black/40 border border-white/10 text-xs font-medium text-slate-200 focus:outline-none focus:border-indigo-500 transition cursor-pointer">
+            <option value="all">Tüm Durumlar</option>
+            <option value="idea">Fikir</option>
+            <option value="script">Senaryo</option>
+            <option value="production">Üretimde</option>
+            <option value="ready">Hazır</option>
+            <option value="published">Yayınlandı</option>
+          </select>
+
+          <div class="relative w-full sm:w-56">
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input id="searchInput" type="text" placeholder="Başlık, kategori, etiket ara..." class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ana Gövde -->
+  <div class="max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-4 flex-1 flex flex-col gap-4">
+
+    <!-- Kompakt İstatistik Çubuğu -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
+      <div class="glass rounded-2xl px-4 py-3 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] text-slate-400 font-medium">Toplam Plan</p>
+          <p id="statTotal" class="text-xl font-extrabold text-white mt-0.5">0</p>
+        </div>
+        <span class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+        </span>
+      </div>
+
+      <div class="glass rounded-2xl px-4 py-3 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] text-slate-400 font-medium">Paylaşılan (Yayınlandı)</p>
+          <p id="statPublished" class="text-xl font-extrabold text-sky-400 mt-0.5">0</p>
+        </div>
+        <span class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/25 flex items-center justify-center text-sky-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        </span>
+      </div>
+
+      <div class="glass rounded-2xl px-4 py-3 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] text-slate-400 font-medium">Kurgu / Hazır</p>
+          <p id="statReady" class="text-xl font-extrabold text-emerald-400 mt-0.5">0</p>
+        </div>
+        <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        </span>
+      </div>
+
+      <div class="glass rounded-2xl px-4 py-3 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] text-slate-400 font-medium">Fikir / Senaryo</p>
+          <p id="statIdeaScript" class="text-xl font-extrabold text-amber-300 mt-0.5">0</p>
+        </div>
+        <span class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+        </span>
+      </div>
+
+      <div class="glass rounded-2xl px-4 py-3 flex items-center justify-between col-span-2 sm:col-span-1">
+        <div>
+          <p class="text-[11px] text-slate-400 font-medium">Günlük Ort. Video</p>
+          <p id="statDailyAvg" class="text-xl font-extrabold text-fuchsia-400 mt-0.5">0.0</p>
+        </div>
+        <span class="w-9 h-9 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/25 flex items-center justify-center text-fuchsia-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+        </span>
+      </div>
+    </section>
+
+    <!-- Takvim + Fikir Havuzu Alanı -->
+    <div class="flex flex-col lg:flex-row gap-4 flex-1 items-start">
+
+      <!-- Takvim Konteyneri -->
+      <main class="w-full flex-1 glass rounded-2xl overflow-hidden shadow-2xl">
+        <!-- Hafta Günleri -->
+        <div id="calendarHeader" class="grid grid-cols-7 border-b border-white/10 bg-black/30 text-center">
+          <div class="py-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Pzt</div>
+          <div class="py-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Sal</div>
+          <div class="py-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Çar</div>
+          <div class="py-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Per</div>
+          <div class="py-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Cum</div>
+          <div class="py-2.5 text-[11px] font-bold uppercase tracking-wider text-amber-300/90">Cmt</div>
+          <div class="py-2.5 text-[11px] font-bold uppercase tracking-wider text-amber-300/90">Paz</div>
+        </div>
+
+        <!-- Hücreler -->
+        <div id="calendarGrid" class="grid grid-cols-7 divide-x divide-y divide-white/[0.06]"></div>
+      </main>
+
+      <!-- Hızlı Fikir Havuzu (Sağ Çekmece) -->
+      <aside id="ideaDrawer" class="hidden w-full lg:w-80 shrink-0 glass rounded-2xl p-4 flex-col gap-3 sticky top-[148px] max-h-[calc(100vh-170px)]">
+        <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+          <div>
+            <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+              Hızlı Fikir Havuzu
+            </h2>
+            <p class="text-[11px] text-slate-400">Tarihsiz fikirleri sürükleyip güne bırak</p>
+          </div>
+          <button id="btnCloseIdeas" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+
+        <!-- Hızlı Fikir Ekleme Formu -->
+        <form id="ideaQuickForm" class="flex flex-col gap-2">
+          <input id="ideaQuickTitle" type="text" placeholder="Yeni video fikri yazıp Enter'a bas..." class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition" />
+          <div class="flex items-center gap-1.5">
+            <select id="ideaQuickPlatform" class="flex-1 px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/10 text-[11px] text-slate-200 focus:outline-none focus:border-cyan-400">
+              <option value="both">İkisi Birden</option>
+              <option value="youtube">YouTube Shorts</option>
+              <option value="instagram">Instagram Reels</option>
+            </select>
+            <button type="submit" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-bold transition cursor-pointer">
+              + Ekle
+            </button>
+          </div>
+        </form>
+
+        <!-- Fikir Kartları Listesi -->
+        <div id="ideaList" class="flex-1 overflow-y-auto flex flex-col gap-2 pr-1 min-h-[160px] rounded-xl p-1 border border-dashed border-white/10 transition"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Kopyalama Popover (Karttan Çoğalt) -->
+  <div id="duplicatePopover" class="fixed z-50 hidden glass rounded-xl p-3 shadow-2xl border border-white/15 w-56">
+    <p class="text-xs font-bold text-white mb-2">Planı Çoğalt</p>
+    <div class="flex flex-col gap-1.5">
+      <button id="dupSameDay" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs text-slate-200 transition cursor-pointer">Aynı güne kopyala</button>
+      <button id="dupNextDay" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs text-slate-200 transition cursor-pointer">Ertesi güne kopyala</button>
+      <div class="pt-1.5 mt-1 border-t border-white/10 flex flex-col gap-1.5">
+        <label for="dupTargetDate" class="text-[10px] text-slate-400">Hedef tarih seç:</label>
+        <div class="flex gap-1">
+          <input id="dupTargetDate" type="date" class="flex-1 px-2 py-1 rounded-lg bg-black/50 border border-white/10 text-[11px] text-white" />
+          <button id="dupCustomBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-[11px] font-bold text-white cursor-pointer">At</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Ekleme / Düzenleme Modalı -->
+  <div id="planModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg glass rounded-2xl border border-white/15 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+        <h3 id="modalTitle" class="text-base font-bold text-white">Yeni Video Planı</h3>
+        <button id="btnCloseModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <form id="planForm" class="p-5 space-y-4 overflow-y-auto">
+        <input type="hidden" id="planId" />
+
+        <!-- Başlık -->
+        <div>
+          <label for="planTitle" class="block text-xs font-semibold text-slate-300 mb-1.5">Video Başlığı *</label>
+          <input id="planTitle" type="text" required placeholder="Örn: Tarihte Bilinmeyen 3 Gizemli Olay" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition" />
+        </div>
+
+        <!-- Platform & Kategori -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="planPlatform" class="block text-xs font-semibold text-slate-300 mb-1.5">Platform</label>
+            <select id="planPlatform" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/10 text-sm text-white focus:outline-none focus:border-indigo-500 transition">
+              <option value="both">İkisi Birden (YT + IG)</option>
+              <option value="youtube">YouTube Shorts</option>
+              <option value="instagram">Instagram Reels</option>
+            </select>
+          </div>
+          <div>
+            <label for="planCategory" class="block text-xs font-semibold text-slate-300 mb-1.5">Kategori / Etiket</label>
+            <input id="planCategory" type="text" list="categorySuggestions" placeholder="Gizem, Tarih, Bilgi..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition" />
+            <datalist id="categorySuggestions">
+              <option value="Gizem"></option>
+              <option value="Tarih"></option>
+              <option value="Bilgi"></option>
+              <option value="Hikaye"></option>
+              <option value="Teknoloji"></option>
+              <option value="Psikoloji"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <!-- Tarih, Saat ve Süre -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="planDate" class="block text-xs font-semibold text-slate-300 mb-1.5">Tarih *</label>
+            <input id="planDate" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/10 text-sm text-white focus:outline-none focus:border-indigo-500 transition" />
+          </div>
+          <div>
+            <label for="planTime" class="block text-xs font-semibold text-slate-300 mb-1.5">Saat *</label>
+            <input id="planTime" type="time" required value="18:00" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/10 text-sm text-white focus:outline-none focus:border-indigo-500 transition" />
+          </div>
+          <div>
+            <label for="planDuration" class="block text-xs font-semibold text-slate-300 mb-1.5">Süre</label>
+            <input id="planDuration" type="text" placeholder="60 sn" value="60 sn" class="w-full px-3 py-2.5 rounded-xl bg-black/45 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition" />
+          </div>
+        </div>
+
+        <!-- Hızlı Saat Seçiciler -->
+        <div class="flex items-center gap-2 -mt-1.5">
+          <span class="text-[11px] text-slate-400">Hızlı saat:</span>
+          <button type="button" data-preset-time="12:00" class="time-preset px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] font-semibold text-slate-200 transition cursor-pointer">12:00</button>
+          <button type="button" data-preset-time="18:00" class="time-preset px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] font-semibold text-slate-200 transition cursor-pointer">18:00</button>
+          <button type="button" data-preset-time="21:00" class="time-preset px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] font-semibold text-slate-200 transition cursor-pointer">21:00</button>
+        </div>
+
+        <!-- Durum -->
+        <div>
+          <label for="planStatus" class="block text-xs font-semibold text-slate-300 mb-1.5">Durum</label>
+          <select id="planStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/10 text-sm text-white focus:outline-none focus:border-indigo-500 transition">
+            <option value="idea">Fikir</option>
+            <option value="script">Senaryo</option>
+            <option value="production">Üretimde</option>
+            <option value="ready">Hazır</option>
+            <option value="published">Yayınlandı</option>
+          </select>
+        </div>
+
+        <!-- Senaryo / Prompt Notları -->
+        <div>
+          <label for="planNotes" class="block text-xs font-semibold text-slate-300 mb-1.5">Senaryo / Prompt Notları</label>
+          <textarea id="planNotes" rows="3" placeholder="Açılış kancası (hook), sahne promptları, seslendirme notları..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition resize-none"></textarea>
+        </div>
+
+        <!-- Hashtagler -->
+        <div>
+          <label for="planHashtags" class="block text-xs font-semibold text-slate-300 mb-1.5">Hashtag'ler</label>
+          <input id="planHashtags" type="text" placeholder="#shorts #reels #gizem #tarih" class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/10 text-sm text-cyan-300 placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition" />
+        </div>
+
+        <!-- Modal Alt Butonları -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/10">
+          <div class="flex items-center gap-2">
+            <button id="btnDeletePlan" type="button" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-500/15 border border-rose-500/20 transition cursor-pointer">
+              Sil
+            </button>
+            <button id="btnDuplicateFromModal" type="button" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-cyan-300 hover:bg-cyan-500/15 border border-cyan-500/20 transition cursor-pointer">
+              Çoğalt
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="btnCancelModal" type="button" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200 transition cursor-pointer">
+              İptal
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 text-xs font-bold text-white shadow-lg shadow-indigo-500/25 transition cursor-pointer">
+              Kaydet
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl glass border border-white/15 text-xs sm:text-sm font-medium text-white shadow-2xl">
+    <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Sabitler ve Başlangıç Verileri
+    // =========================================================================
+    const STORAGE_KEY_PLANS = 'odric_calendar_plans_v2';
+    const STORAGE_KEY_IDEAS = 'odric_calendar_ideas_v2';
+
+    const MONTHS_TR = [
+      'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+      'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
+    ];
+    const DAYS_SHORT_TR = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+
+    const STATUS_ORDER = ['idea', 'script', 'production', 'ready', 'published'];
+    const STATUS_META = {
+      idea: { label: 'Fikir', pill: 'bg-slate-700/80 text-slate-200' },
+      script: { label: 'Senaryo', pill: 'bg-violet-500/25 text-violet-300' },
+      production: { label: 'Üretimde', pill: 'bg-amber-500/25 text-amber-300' },
+      ready: { label: 'Hazır', pill: 'bg-emerald-500/25 text-emerald-300' },
+      published: { label: 'Yayınlandı', pill: 'bg-sky-500/25 text-sky-300' },
+    };
+
+    const PLATFORM_META = {
+      youtube: { label: 'YT', full: 'YouTube Shorts', cls: 'platform-youtube', dot: 'bg-[#ff0033]' },
+      instagram: { label: 'IG', full: 'Instagram Reels', cls: 'platform-instagram', dot: 'bg-gradient-to-r from-[#e1306c] to-[#833ab4]' },
+      both: { label: 'YT+IG', full: 'İkisi Birden', cls: 'platform-both', dot: 'bg-gradient-to-r from-cyan-400 to-indigo-400' },
+    };
+
+    // Uygulama Durumu
+    let viewMode = 'month'; // 'month' | 'week'
+    let currentDate = new Date();
+    let filterPlatform = 'all';
+    let filterStatus = 'all';
+    let searchQuery = '';
+    let draggedItem = null; // { type: 'plan' | 'idea', id: string }
+    let popoverTargetPlanId = null;
+    let toastTimer = null;
+
+    let plans = [];
+    let ideas = [];
+
+    // =========================================================================
+    // Yardımcı Fonksiyonlar
+    // =========================================================================
+    function formatDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDays(dateKey, days) {
+      const dt = parseDateKey(dateKey);
+      dt.setDate(dt.getDate() + days);
+      return formatDateKey(dt);
+    }
+
+    function formatDateTR(dateKey) {
+      const dt = parseDateKey(dateKey);
+      return `${dt.getDate()} ${MONTHS_TR[dt.getMonth()]}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toastMsg');
+      const dot = document.getElementById('toastDot');
+      msg.textContent = message;
+      dot.className = 'w-2.5 h-2.5 rounded-full ' + (type === 'error' ? 'bg-rose-400' : type === 'info' ? 'bg-cyan-400' : 'bg-emerald-400');
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    // =========================================================================
+    // LocalStorage Yükleme / Kaydetme + İlk Örnek Veriler
+    // =========================================================================
+    function loadData() {
+      try {
+        const rawPlans = localStorage.getItem(STORAGE_KEY_PLANS);
+        const rawIdeas = localStorage.getItem(STORAGE_KEY_IDEAS);
+
+        if (rawPlans === null) {
+          const todayKey = formatDateKey(new Date());
+          plans = [
+            {
+              id: uid('p'),
+              title: 'Tarihin En İlginç 3 Kayıp Medeniyeti',
+              platform: 'both',
+              date: todayKey,
+              time: '18:00',
+              duration: '55 sn',
+              status: 'ready',
+              category: 'Tarih',
+              notes: 'Kanca: "Haritalardan bir gecede silinen bu şehirleri biliyor muydun?"',
+              hashtags: '#shorts #reels #tarih #gizem',
+            },
+            {
+              id: uid('p'),
+              title: 'Gece 03:00 Psikoloji Gerçeği',
+              platform: 'instagram',
+              date: addDays(todayKey, 1),
+              time: '21:00',
+              duration: '45 sn',
+              status: 'script',
+              category: 'Psikoloji',
+              notes: 'Koyu atmosferli arka plan + derin seslendirme.',
+              hashtags: '#reels #psikoloji #bilgi',
+            },
+            {
+              id: uid('p'),
+              title: 'Uzayda Duyulan En Korkunç Ses',
+              platform: 'youtube',
+              date: addDays(todayKey, 2),
+              time: '12:00',
+              duration: '60 sn',
+              status: 'idea',
+              category: 'Bilgi',
+              notes: 'NASA kara delik ses kaydı üzerine kurgu.',
+              hashtags: '#shorts #uzay #bilim',
+            },
+          ];
+          saveData();
+        } else {
+          plans = JSON.parse(rawPlans) || [];
+        }
+
+        if (rawIdeas === null) {
+          ideas = [
+            { id: uid('i'), title: 'Antik Mısır\'da Elektrik Var mıydı?', platform: 'both', category: 'Gizem' },
+            { id: uid('i'), title: 'Dünyanın En Sessiz Odasında 45 Dakika', platform: 'youtube', category: 'Bilgi' },
+          ];
+          saveData();
+        } else {
+          ideas = JSON.parse(rawIdeas) || [];
+        }
+      } catch (e) {
+        console.error('Veri yükleme hatası:', e);
+        plans = [];
+        ideas = [];
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PLANS, JSON.stringify(plans));
+        localStorage.setItem(STORAGE_KEY_IDEAS, JSON.stringify(ideas));
+      } catch (e) {
+        showToast('Yerel kayıt başarısız!', 'error');
+      }
+    }
+
+    // =========================================================================
+    // Filtreleme
+    // =========================================================================
+    function matchesFilters(plan) {
+      if (filterPlatform !== 'all' && plan.platform !== filterPlatform) return false;
+      if (filterStatus !== 'all' && plan.status !== filterStatus) return false;
+      if (searchQuery) {
+        const hay = `${plan.title} ${plan.category} ${plan.hashtags} ${plan.notes}`.toLowerCase();
+        if (!hay.includes(searchQuery)) return false;
+      }
+      return true;
+    }
+
+    // =========================================================================
+    // Takvim ve İstatistik Render
+    // =========================================================================
+    function getWeekStart(dateObj) {
+      const dt = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const jsDay = dt.getDay(); // 0=Paz, 1=Pzt
+      const offset = (jsDay + 6) % 7;
+      dt.setDate(dt.getDate() - offset);
+      return dt;
+    }
+
+    function render() {
+      const grid = document.getElementById('calendarGrid');
+      const periodLabel = document.getElementById('periodLabel');
+      const todayKey = formatDateKey(new Date());
+
+      let visibleDateKeys = [];
+      let daysCountForAvg = 30;
+
+      if (viewMode === 'month') {
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+        periodLabel.textContent = `${MONTHS_TR[month]} ${year}`;
+
+        const firstDay = new Date(year, month, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        daysCountForAvg = daysInMonth;
+
+        grid.innerHTML = '';
+
+        // Önceki ay boşlukları
+        for (let i = 0; i < startOffset; i++) {
+          const empty = document.createElement('div');
+          empty.className = 'min-h-[115px] sm:min-h-[135px] bg-black/25 p-2';
+          grid.appendChild(empty);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = new Date(year, month, d);
+          const dateKey = formatDateKey(dt);
+          visibleDateKeys.push(dateKey);
+          grid.appendChild(createDayCell(dt, dateKey, dateKey === todayKey, false));
+        }
+
+        const totalCells = startOffset + daysInMonth;
+        const rem = totalCells % 7;
+        if (rem !== 0) {
+          for (let i = 0; i < 7 - rem; i++) {
+            const empty = document.createElement('div');
+            empty.className = 'min-h-[115px] sm:min-h-[135px] bg-black/25 p-2';
+            grid.appendChild(empty);
+          }
+        }
+      } else {
+        // Haftalık Görünüm
+        const weekStart = getWeekStart(currentDate);
+        const weekEnd = new Date(weekStart);
+        weekEnd.setDate(weekStart.getDate() + 6);
+        daysCountForAvg = 7;
+
+        periodLabel.textContent = `${weekStart.getDate()} ${MONTHS_TR[weekStart.getMonth()].slice(0, 3)} – ${weekEnd.getDate()} ${MONTHS_TR[weekEnd.getMonth()].slice(0, 3)} ${weekEnd.getFullYear()}`;
+        grid.innerHTML = '';
+
+        for (let i = 0; i < 7; i++) {
+          const dt = new Date(weekStart);
+          dt.setDate(weekStart.getDate() + i);
+          const dateKey = formatDateKey(dt);
+          visibleDateKeys.push(dateKey);
+          grid.appendChild(createDayCell(dt, dateKey, dateKey === todayKey, true));
+        }
+      }
+
+      // İstatistikleri güncelle (görünen aralıkta filtrelenmiş planlar)
+      const visiblePlans = plans.filter((p) => visibleDateKeys.includes(p.date) && matchesFilters(p));
+      document.getElementById('statTotal').textContent = visiblePlans.length;
+      document.getElementById('statPublished').textContent = visiblePlans.filter((p) => p.status === 'published').length;
+      document.getElementById('statReady').textContent = visiblePlans.filter((p) => p.status === 'production' || p.status === 'ready').length;
+      document.getElementById('statIdeaScript').textContent = visiblePlans.filter((p) => p.status === 'idea' || p.status === 'script').length;
+      document.getElementById('statDailyAvg').textContent = (visiblePlans.length / daysCountForAvg).toFixed(1);
+
+      renderIdeaPool();
+    }
+
+    function createDayCell(dt, dateKey, isToday, isWeekView) {
+      const jsDay = dt.getDay();
+      const isWeekend = jsDay === 0 || jsDay === 6;
+
+      const cell = document.createElement('div');
+      cell.dataset.date = dateKey;
+      cell.className = [
+        isWeekView ? 'min-h-[380px]' : 'min-h-[115px] sm:min-h-[138px]',
+        'p-1.5 sm:p-2 flex flex-col gap-1.5 transition cursor-pointer group relative',
+        isWeekend ? 'bg-white/[0.025] hover:bg-white/[0.05]' : 'bg-transparent hover:bg-white/[0.04]',
+        isToday ? 'ring-1 ring-inset ring-indigo-500/80 bg-indigo-500/[0.06]' : ''
+      ].join(' ');
+
+      // Drag & Drop Hedef Dinleyicileri
+      cell.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        cell.classList.add('drop-active');
+      });
+      cell.addEventListener('dragleave', (e) => {
+        if (!cell.contains(e.relatedTarget)) {
+          cell.classList.remove('drop-active');
+        }
+      });
+      cell.addEventListener('drop', (e) => {
+        e.preventDefault();
+        cell.classList.remove('drop-active');
+        if (!draggedItem) return;
+
+        if (draggedItem.type === 'plan') {
+          const plan = plans.find((p) => p.id === draggedItem.id);
+          if (plan && plan.date !== dateKey) {
+            plan.date = dateKey;
+            saveData();
+            render();
+            showToast(`Plan ${formatDateTR(dateKey)} tarihine taşındı`);
+          }
+        } else if (draggedItem.type === 'idea') {
+          const idea = ideas.find((i) => i.id === draggedItem.id);
+          if (idea) {
+            plans.push({
+              id: uid('p'),
+              title: idea.title,
+              platform: idea.platform || 'both',
+              date: dateKey,
+              time: '18:00',
+              duration: '60 sn',
+              status: 'idea',
+              category: idea.category || '',
+              notes: '',
+              hashtags: '',
+            });
+            ideas = ideas.filter((i) => i.id !== idea.id);
+            saveData();
+            render();
+            showToast(`Fikir ${formatDateTR(dateKey)} tarihine planlandı`, 'info');
+          }
+        }
+        draggedItem = null;
+      });
+
+      // Boş alana tıklayınca yeni plan ekle
+      cell.addEventListener('click', (e) => {
+        if (e.target.closest('.plan-card')) return;
+        openAddModal(dateKey);
+      });
+
+      // Hücre Başlığı
+      const top = document.createElement('div');
+      top.className = 'flex items-center justify-between';
+
+      const dayNum = document.createElement('span');
+      dayNum.textContent = dt.getDate();
+      dayNum.className = isToday
+        ? 'w-6 h-6 rounded-full bg-gradient-to-br from-indigo-500 to-fuchsia-500 text-white text-xs font-bold flex items-center justify-center shadow'
+        : 'text-xs font-semibold ' + (isWeekend ? 'text-amber-300/90' : 'text-slate-300');
+
+      const addPlus = document.createElement('span');
+      addPlus.textContent = '+';
+      addPlus.className = 'text-slate-400 text-sm opacity-0 group-hover:opacity-100 transition leading-none px-1';
+
+      top.appendChild(dayNum);
+      top.appendChild(addPlus);
+      cell.appendChild(top);
+
+      // O günün planları
+      const dayPlans = plans
+        .filter((p) => p.date === dateKey && matchesFilters(p))
+        .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+
+      const list = document.createElement('div');
+      list.className = 'flex flex-col gap-1.5 overflow-y-auto ' + (isWeekView ? 'max-h-[460px]' : 'max-h-[125px]') + ' pr-0.5';
+
+      dayPlans.forEach((plan) => {
+        list.appendChild(createPlanCard(plan));
+      });
+
+      cell.appendChild(list);
+      return cell;
+    }
+
+    function createPlanCard(plan) {
+      const pMeta = PLATFORM_META[plan.platform] || PLATFORM_META.both;
+      const sMeta = STATUS_META[plan.status] || STATUS_META.idea;
+
+      const card = document.createElement('div');
+      card.draggable = true;
+      card.dataset.id = plan.id;
+      card.className = `plan-card glass-card rounded-xl p-1.5 sm:p-2 cursor-grab active:cursor-grabbing relative group/card ${pMeta.cls}`;
+
+      card.addEventListener('dragstart', (e) => {
+        draggedItem = { type: 'plan', id: plan.id };
+        card.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', plan.id);
+      });
+      card.addEventListener('dragend', () => {
+        card.classList.remove('dragging');
+        document.querySelectorAll('.drop-active').forEach((el) => el.classList.remove('drop-active'));
+        draggedItem = null;
+      });
+
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.card-action-btn')) return;
+        openEditModal(plan.id);
+      });
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-1 mb-0.5">
+          <div class="flex items-center gap-1 min-w-0">
+            <span class="w-1.5 h-1.5 rounded-full shrink-0 ${pMeta.dot}"></span>
+            <span class="text-[10px] font-bold text-slate-200 shrink-0">${escapeHtml(plan.time || '')}</span>
+            <span class="text-[9px] font-semibold text-slate-400">${pMeta.label}</span>
+          </div>
+          <!-- Hover Hızlı Aksiyon İkonları -->
+          <div class="hidden group-hover/card:flex items-center gap-0.5 bg-obsidian/90 rounded-md px-0.5 border border-white/10">
+            <button type="button" data-action="cycle" title="Durum Değiştir" class="card-action-btn p-0.5 rounded hover:bg-white/15 text-emerald-300 cursor-pointer">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+            </button>
+            <button type="button" data-action="duplicate" title="Çoğalt" class="card-action-btn p-0.5 rounded hover:bg-white/15 text-cyan-300 cursor-pointer">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+            </button>
+            <button type="button" data-action="delete" title="Sil" class="card-action-btn p-0.5 rounded hover:bg-white/15 text-rose-400 cursor-pointer">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+            </button>
+          </div>
+        </div>
+        <p class="text-[11px] font-semibold text-white leading-snug line-clamp-2">${escapeHtml(plan.title)}</p>
+        <div class="flex items-center justify-between gap-1 mt-1">
+          <span class="text-[9px] px-1.5 py-0.5 rounded-md font-semibold ${sMeta.pill}">${sMeta.label}</span>
+          ${plan.category ? `<span class="text-[9px] text-slate-400 truncate max-w-[65px]">#${escapeHtml(plan.category)}</span>` : ''}
+        </div>
+      `;
+
+      // Aksiyon dinleyicileri
+      card.querySelector('[data-action="cycle"]').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const curIdx = STATUS_ORDER.indexOf(plan.status);
+        const nextStatus = STATUS_ORDER[(curIdx + 1) % STATUS_ORDER.length];
+        plan.status = nextStatus;
+        saveData();
+        render();
+        showToast(`Durum "${STATUS_META[nextStatus].label}" yapıldı`, 'info');
+      });
+
+      card.querySelector('[data-action="duplicate"]').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openDuplicatePopover(e.currentTarget, plan);
+      });
+
+      card.querySelector('[data-action="delete"]').addEventListener('click', (e) => {
+        e.stopPropagation();
+        plans = plans.filter((p) => p.id !== plan.id);
+        saveData();
+        render();
+        showToast('Plan silindi');
+      });
+
+      return card;
+    }
+
+    // =========================================================================
+    // Fikir Havuzu (Backlog) Render & Drag/Drop
+    // =========================================================================
+    function renderIdeaPool() {
+      const list = document.getElementById('ideaList');
+      document.getElementById('ideaBadgeCount').textContent = ideas.length;
+      list.innerHTML = '';
+
+      if (ideas.length === 0) {
+        list.innerHTML = `<div class="text-center py-8 text-[11px] text-slate-500">Henüz tarihsiz fikir yok.<br>Yukarıdan yeni bir fikir ekle!</div>`;
+        return;
+      }
+
+      ideas.forEach((idea) => {
+        const pMeta = PLATFORM_META[idea.platform] || PLATFORM_META.both;
+        const el = document.createElement('div');
+        el.draggable = true;
+        el.className = `glass-card rounded-xl p-2.5 cursor-grab active:cursor-grabbing flex items-start justify-between gap-2 ${pMeta.cls}`;
+
+        el.addEventListener('dragstart', (e) => {
+          draggedItem = { type: 'idea', id: idea.id };
+          el.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+        });
+        el.addEventListener('dragend', () => {
+          el.classList.remove('dragging');
+          draggedItem = null;
+        });
+
+        el.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="w-1.5 h-1.5 rounded-full ${pMeta.dot}"></span>
+              <span class="text-[9px] font-bold text-slate-400 uppercase">${pMeta.full}</span>
+            </div>
+            <p class="text-xs font-semibold text-white leading-snug">${escapeHtml(idea.title)}</p>
+          </div>
+          <button type="button" title="Sil" class="idea-del p-1 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-white/10 transition shrink-0 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        `;
+
+        el.querySelector('.idea-del').addEventListener('click', () => {
+          ideas = ideas.filter((i) => i.id !== idea.id);
+          saveData();
+          renderIdeaPool();
+          showToast('Fikir havuzdan kaldırıldı');
+        });
+
+        list.appendChild(el);
+      });
+    }
+
+    // Fikir havuzuna takvimden kart bırakılırsa tarihsiz fikre dönüştür
+    const ideaListEl = document.getElementById('ideaList');
+    ideaListEl.addEventListener('dragover', (e) => {
+      if (draggedItem && draggedItem.type === 'plan') {
+        e.preventDefault();
+        ideaListEl.classList.add('idea-drop-active');
+      }
+    });
+    ideaListEl.addEventListener('dragleave', () => ideaListEl.classList.remove('idea-drop-active'));
+    ideaListEl.addEventListener('drop', (e) => {
+      e.preventDefault();
+      ideaListEl.classList.remove('idea-drop-active');
+      if (draggedItem && draggedItem.type === 'plan') {
+        const plan = plans.find((p) => p.id === draggedItem.id);
+        if (plan) {
+          ideas.unshift({
+            id: uid('i'),
+            title: plan.title,
+            platform: plan.platform,
+            category: plan.category || '',
+          });
+          plans = plans.filter((p) => p.id !== plan.id);
+          saveData();
+          render();
+          showToast('Plan fikir havuzuna taşındı', 'info');
+        }
+      }
+      draggedItem = null;
+    });
+
+    // =========================================================================
+    // Kopyalama Popover İşlemleri
+    // =========================================================================
+    const dupPopover = document.getElementById('duplicatePopover');
+
+    function openDuplicatePopover(anchorEl, plan) {
+      popoverTargetPlanId = plan.id;
+      const rect = anchorEl.getBoundingClientRect();
+      document.getElementById('dupTargetDate').value = addDays(plan.date, 1);
+
+      dupPopover.classList.remove('hidden');
+      const top = Math.min(window.innerHeight - 190, rect.bottom + 6);
+      const left = Math.min(window.innerWidth - 235, Math.max(8, rect.left - 160));
+      dupPopover.style.top = `${top}px`;
+      dupPopover.style.left = `${left}px`;
+    }
+
+    function closeDuplicatePopover() {
+      dupPopover.classList.add('hidden');
+      popoverTargetPlanId = null;
+    }
+
+    function duplicatePlanToDate(planId, targetDate) {
+      const orig = plans.find((p) => p.id === planId);
+      if (!orig) return;
+      plans.push({
+        ...orig,
+        id: uid('p'),
+        date: targetDate,
+      });
+      saveData();
+      render();
+      showToast(`Plan ${formatDateTR(targetDate)} tarihine kopyalandı`);
+    }
+
+    document.getElementById('dupSameDay').addEventListener('click', () => {
+      const orig = plans.find((p) => p.id === popoverTargetPlanId);
+      if (orig) duplicatePlanToDate(orig.id, orig.date);
+      closeDuplicatePopover();
+    });
+    document.getElementById('dupNextDay').addEventListener('click', () => {
+      const orig = plans.find((p) => p.id === popoverTargetPlanId);
+      if (orig) duplicatePlanToDate(orig.id, addDays(orig.date, 1));
+      closeDuplicatePopover();
+    });
+    document.getElementById('dupCustomBtn').addEventListener('click', () => {
+      const target = document.getElementById('dupTargetDate').value;
+      if (popoverTargetPlanId && target) duplicatePlanToDate(popoverTargetPlanId, target);
+      closeDuplicatePopover();
+    });
+    document.addEventListener('click', (e) => {
+      if (!dupPopover.classList.contains('hidden') && !dupPopover.contains(e.target) && !e.target.closest('[data-action="duplicate"]')) {
+        closeDuplicatePopover();
+      }
+    });
+
+    // =========================================================================
+    // Modal İşlemleri
+    // =========================================================================
+    const planModal = document.getElementById('planModal');
+    const planForm = document.getElementById('planForm');
+    const btnDeletePlan = document.getElementById('btnDeletePlan');
+    const btnDuplicateFromModal = document.getElementById('btnDuplicateFromModal');
+
+    function showModal() {
+      planModal.classList.remove('hidden');
+      planModal.classList.add('flex');
+      setTimeout(() => document.getElementById('planTitle').focus(), 40);
+    }
+
+    function hideModal() {
+      planModal.classList.add('hidden');
+      planModal.classList.remove('flex');
+      planForm.reset();
+      document.getElementById('planId').value = '';
+    }
+
+    function openAddModal(dateKey) {
+      document.getElementById('modalTitle').textContent = 'Yeni Video Planı';
+      document.getElementById('planId').value = '';
+      document.getElementById('planDate').value = dateKey;
+      document.getElementById('planTime').value = '18:00';
+      document.getElementById('planDuration').value = '60 sn';
+      document.getElementById('planPlatform').value = 'both';
+      document.getElementById('planStatus').value = 'idea';
+      btnDeletePlan.classList.add('hidden');
+      btnDuplicateFromModal.classList.add('hidden');
+      showModal();
+    }
+
+    function openEditModal(id) {
+      const plan = plans.find((p) => p.id === id);
+      if (!plan) return;
+      document.getElementById('modalTitle').textContent = 'Video Planını Düzenle';
+      document.getElementById('planId').value = plan.id;
+      document.getElementById('planTitle').value = plan.title || '';
+      document.getElementById('planPlatform').value = plan.platform || 'both';
+      document.getElementById('planCategory').value = plan.category || '';
+      document.getElementById('planDate').value = plan.date;
+      document.getElementById('planTime').value = plan.time || '18:00';
+      document.getElementById('planDuration').value = plan.duration || '60 sn';
+      document.getElementById('planStatus').value = plan.status || 'idea';
+      document.getElementById('planNotes').value = plan.notes || '';
+      document.getElementById('planHashtags').value = plan.hashtags || '';
+      btnDeletePlan.classList.remove('hidden');
+      btnDeletePlan.classList.add('inline-flex');
+      btnDuplicateFromModal.classList.remove('hidden');
+      btnDuplicateFromModal.classList.add('inline-flex');
+      showModal();
+    }
+
+    document.querySelectorAll('.time-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('planTime').value = btn.dataset.presetTime;
+      });
+    });
+
+    planForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('planId').value.trim();
+      const payload = {
+        title: document.getElementById('planTitle').value.trim(),
+        platform: document.getElementById('planPlatform').value,
+        category: document.getElementById('planCategory').value.trim(),
+        date: document.getElementById('planDate').value,
+        time: document.getElementById('planTime').value,
+        duration: document.getElementById('planDuration').value.trim(),
+        status: document.getElementById('planStatus').value,
+        notes: document.getElementById('planNotes').value.trim(),
+        hashtags: document.getElementById('planHashtags').value.trim(),
+      };
+
+      if (!payload.title || !payload.date) {
+        showToast('Başlık ve tarih zorunludur!', 'error');
+        return;
+      }
+
+      if (id) {
+        const idx = plans.findIndex((p) => p.id === id);
+        if (idx !== -1) {
+          plans[idx] = { ...plans[idx], ...payload };
+          showToast('Plan güncellendi');
+        }
+      } else {
+        plans.push({ id: uid('p'), ...payload });
+        showToast('Yeni video planı eklendi');
+      }
+
+      saveData();
+      hideModal();
+      render();
+    });
+
+    btnDeletePlan.addEventListener('click', () => {
+      const id = document.getElementById('planId').value;
+      if (!id) return;
+      plans = plans.filter((p) => p.id !== id);
+      saveData();
+      hideModal();
+      render();
+      showToast('Plan silindi');
+    });
+
+    btnDuplicateFromModal.addEventListener('click', () => {
+      const id = document.getElementById('planId').value;
+      const orig = plans.find((p) => p.id === id);
+      if (orig) {
+        duplicatePlanToDate(orig.id, addDays(orig.date, 1));
+        hideModal();
+      }
+    });
+
+    document.getElementById('btnCloseModal').addEventListener('click', hideModal);
+    document.getElementById('btnCancelModal').addEventListener('click', hideModal);
+    planModal.addEventListener('click', (e) => {
+      if (e.target === planModal) hideModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hideModal();
+        closeDuplicatePopover();
+      }
+    });
+
+    // =========================================================================
+    // Üst Araç Çubuğu Olayları
+    // =========================================================================
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (viewMode === 'month') {
+        currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
+      } else {
+        currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() - 7);
+      }
+      render();
+    });
+
+    document.getElementById('btnNext').addEventListener('click', () => {
+      if (viewMode === 'month') {
+        currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
+      } else {
+        currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() + 7);
+      }
+      render();
+    });
+
+    document.getElementById('btnToday').addEventListener('click', () => {
+      currentDate = new Date();
+      render();
+    });
+
+    const viewMonthBtn = document.getElementById('viewMonthBtn');
+    const viewWeekBtn = document.getElementById('viewWeekBtn');
+
+    viewMonthBtn.addEventListener('click', () => {
+      viewMode = 'month';
+      viewMonthBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-indigo-600 text-white shadow';
+      viewWeekBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-400 hover:text-white';
+      render();
+    });
+
+    viewWeekBtn.addEventListener('click', () => {
+      viewMode = 'week';
+      viewWeekBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-indigo-600 text-white shadow';
+      viewMonthBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-400 hover:text-white';
+      render();
+    });
+
+    document.getElementById('btnQuickAdd').addEventListener('click', () => {
+      openAddModal(formatDateKey(new Date()));
+    });
+
+    // Fikir Havuzu aç/kapa
+    const ideaDrawer = document.getElementById('ideaDrawer');
+    document.getElementById('btnToggleIdeas').addEventListener('click', () => {
+      ideaDrawer.classList.toggle('hidden');
+      ideaDrawer.classList.toggle('flex');
+    });
+    document.getElementById('btnCloseIdeas').addEventListener('click', () => {
+      ideaDrawer.classList.add('hidden');
+      ideaDrawer.classList.remove('flex');
+    });
+
+    document.getElementById('ideaQuickForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('ideaQuickTitle');
+      const title = input.value.trim();
+      if (!title) return;
+      ideas.unshift({
+        id: uid('i'),
+        title,
+        platform: document.getElementById('ideaQuickPlatform').value,
+        category: '',
+      });
+      input.value = '';
+      saveData();
+      renderIdeaPool();
+      showToast('Fikir havuza eklendi', 'info');
+    });
+
+    // Filtreler & Arama
+    document.querySelectorAll('.filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        filterPlatform = pill.dataset.platform;
+        document.querySelectorAll('.filter-pill').forEach((p) => {
+          p.className = 'filter-pill px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer bg-white/5 text-slate-300 border-white/10 hover:border-white/30';
+        });
+        pill.className = 'filter-pill px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer bg-white text-obsidian border-white';
+        render();
+      });
+    });
+
+    document.getElementById('statusFilter').addEventListener('change', (e) => {
+      filterStatus = e.target.value;
+      render();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      render();
+    });
+
+    // =========================================================================
+    // JSON Dışa/İçe Aktar ve CSV İndir
+    // =========================================================================
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const payload = { plans, ideas, exportedAt: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `odric-takvim-yedek-${formatDateKey(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Yedek indirildi');
+    });
+
+    document.getElementById('fileImportJson').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed)) {
+            plans = parsed;
+          } else if (parsed && Array.isArray(parsed.plans)) {
+            plans = parsed.plans;
+            ideas = Array.isArray(parsed.ideas) ? parsed.ideas : ideas;
+          } else {
+            throw new Error('Geçersiz dosya');
+          }
+          saveData();
+          render();
+          showToast('Yedek başarıyla yüklendi');
+        } catch (err) {
+          showToast('Geçersiz JSON dosyası!', 'error');
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const headers = ['Tarih', 'Saat', 'Başlık', 'Platform', 'Durum', 'Kategori', 'Süre', 'Hashtag', 'Notlar'];
+      const rows = plans.map((p) => [
+        p.date, p.time, p.title,
+        (PLATFORM_META[p.platform] || PLATFORM_META.both).full,
+        (STATUS_META[p.status] || STATUS_META.idea).label,
+        p.category || '', p.duration || '', p.hashtags || '', (p.notes || '').replace(/\r?\n/g, ' ')
+      ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','));
+
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `odric-icerik-plani-${formatDateKey(new Date())}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('CSV dosyası indirildi');
+    });
+
+    // Başlat
+    loadData();
+    render();
+  </script>
+</body>
+</html>
